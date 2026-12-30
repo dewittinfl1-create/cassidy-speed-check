@@ -1,0 +1,8 @@
+<resources>
+    <color name="bg">#0d1520</color>
+    <color name="panel">#16222f</color>
+    <color name="text_primary">#f2f7fc</color>
+    <color name="text_secondary">#9fb4c8</color>
+    <color name="accent">#7fd069</color>
+    <color name="ic_launcher_background">#16222f</color>
+</resources>
