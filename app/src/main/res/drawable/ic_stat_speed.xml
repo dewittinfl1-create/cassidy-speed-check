@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- up/down arrows: live traffic at a glance in the status bar -->
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M7,4 L11,9 L8.6,9 L8.6,20 L5.4,20 L5.4,9 L3,9 Z" />
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M17,20 L13,15 L15.4,15 L15.4,4 L18.6,4 L18.6,15 L21,15 Z" />
+</vector>

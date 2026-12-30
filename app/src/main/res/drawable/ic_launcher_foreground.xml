@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- speedometer: gauge arc with tick marks and a needle swung high -->
+    <path
+        android:strokeColor="#7fd069"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M27.8,71.2 A30,30 0 1 1 80.2,71.2" />
+    <path
+        android:strokeColor="#9fb4c8"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M30,66 L35,69 M54,22 L54,28 M78,66 L73,69" />
+    <path
+        android:strokeColor="#f2f7fc"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,54 L69,38" />
+    <path
+        android:fillColor="#f2f7fc"
+        android:pathData="M54,49 a5,5 0 1 0 0.001,0 z" />
+</vector>
