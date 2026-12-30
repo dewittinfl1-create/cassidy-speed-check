@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dewitt.cassidyspeed"
+    android:versionCode="9"
+    android:versionName="1.8">
+
+    <uses-sdk
+        android:minSdkVersion="31"
+        android:targetSdkVersion="35" />
+
+    <!-- The speed test moves real bytes, and TrafficStats reads are only
+         meaningful against live traffic: INTERNET is the app's reason to
+         exist. ACCESS_NETWORK_STATE lets the UI say "no connection"
+         instead of spinning when the radio is off. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Foreground service: the persistent live-speed notification is a
+         user-requested, always-visible monitor, which is exactly what an
+         FGS is for. Type dataSync (the service's whole job is watching
+         data move) pairs with FOREGROUND_SERVICE_DATA_SYNC. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Android 13+: without this grant the persistent notification can
+         be suppressed by the system. Requested at first launch. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Location (v1.1): OPTIONAL and used for exactly one thing —
+         stamping each history entry with where the test ran (and
+         unlocking the real Wi-Fi SSID, which Android hides without
+         it). Requested at runtime; if denied, history records
+         "Location off" and every other feature works unchanged.
+         The app never tracks, uploads, or shares location. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Battery exemption (v1.2): lets the app open the system's own
+         "ignore battery optimizations" dialog for this package from
+         the in-app button. The user grants or refuses on that system
+         screen — the app changes nothing by itself. Samsung sleeps
+         background apps aggressively, and a slept monitor is exactly
+         the dead notification Chris reported. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Deliberately nothing else: no phone state, no storage, no
+         accounts. No ads, no analytics, no tracking. -->
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Test history (v1.1): past runs stored on-device only. -->
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false"
+            android:label="Test History" />
+
+        <!-- Live speed monitor: foreground service holding the persistent
+             notification that shows the current download/upload rate,
+             refreshed about once a second from TrafficStats deltas.
+             Started and stopped from the in-app switch; stopWithTask=false
+             so swiping the app away does not kill the monitor the user
+             explicitly turned on. -->
+        <service
+            android:name=".SpeedService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+    </application>
+</manifest>
