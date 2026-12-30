@@ -1,0 +1,45 @@
+// Cassidy Speed Check — kept for the future clean Gradle rebuild (the shipping
+// APK is produced by manual-build/build.sh, the daemon-free AGP-steps method
+// used across the fleet, because Gradle's daemon socket is not available in
+// the build VM). Framework-only: no library dependencies.
+//
+// Signing uses your own keystore, supplied through the KS_FILE, KS_PASS
+// and KS_ALIAS environment variables — never hardcoded here.
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.dewitt.cassidyspeed'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.dewitt.cassidyspeed"
+        minSdk 31
+        targetSdk 35
+        versionCode 9
+        versionName "1.8"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KS_FILE'))
+            storePassword System.getenv('KS_PASS')
+            keyAlias System.getenv('KS_ALIAS')
+            keyPassword System.getenv('KS_PASS')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+}
